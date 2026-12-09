@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOCFL Band B - Unit 1: 个人资料 (Bài Tập Đọc & Từ Vựng)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            background-color: #f8fafc;
+        }
+        .chinese-text {
+            font-family: 'Noto Sans SC', sans-serif;
+            line-height: 1.8;
+        }
+        .option-label {
+            transition: all 0.15s ease-in-out;
+        }
+        .option-label:hover {
+            background-color: #f1f5f9;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-24">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-indigo-700 via-blue-700 to-sky-700 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2 text-sky-200 text-xs font-semibold uppercase tracking-wider">
+                        <span>TOCFL Band B Level 3 (进阶篇)</span>
+                        <span>•</span>
+                        <span>Không bao gồm phần Nghe</span>
+                    </div>
+                    <h1 class="text-xl md:text-2xl font-bold mt-1 chinese-text">Unit 1：个人资料 (Thông tin cá nhân)</h1>
+                </div>
+                
+                <!-- Sub-unit Navigation Tabs -->
+                <div class="flex bg-indigo-900/50 p-1 rounded-xl backdrop-blur-sm self-start md:self-auto">
+                    <button onclick="switchTab('1-1')" id="tab-1-1" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-700 shadow">
+                        1-1 姓名与婚姻
+                    </button>
+                    <button onclick="switchTab('1-2')" id="tab-1-2" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-white hover:bg-white/10">
+                        1-2 职业与外貌
+                    </button>
+                    <button onclick="switchTab('1-3')" id="tab-1-3" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-white hover:bg-white/10">
+                        1-3 居住与费用
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto px-4 pt-6">
+        
+        <!-- Info Banner -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 mb-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+                <h2 id="subunit-title" class="text-lg font-bold text-slate-800 chinese-text">1-1 姓名、国籍、出生、年龄、性别、婚姻</h2>
+                <p id="subunit-desc" class="text-sm text-slate-500 mt-0.5">Gồm 25 câu hỏi (Câu 6 – Câu 30): Hoàn thành câu, Điền từ, Đọc tài liệu & Đọc đoạn văn.</p>
+            </div>
+            <div class="flex items-center gap-2 self-end sm:self-center">
+                <span id="progress-badge" class="bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1.5 rounded-full border border-blue-200">
+                    Đã làm: 0 / 25
+                </span>
+            </div>
+        </div>
+
+        <!-- Score Banner (Hidden until submitted) -->
+        <div id="score-banner" class="hidden mb-6 rounded-2xl p-6 text-white shadow-lg transition-all">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <p class="text-sm font-medium opacity-90 uppercase tracking-wider">Kết quả bài làm</p>
+                    <h3 id="score-text" class="text-3xl font-extrabold mt-1">0 / 25 câu đúng (0%)</h3>
+                    <p id="score-feedback" class="text-sm mt-1 opacity-95"></p>
+                </div>
+                <button onclick="resetCurrentUnit()" class="bg-white/20 hover:bg-white/30 text-white font-semibold px-5 py-2.5 rounded-xl backdrop-blur-sm transition">
+                    Làm lại phần này
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Content Area -->
+        <div id="quiz-container" class="space-y-8">
+            <!-- Dynamic content rendered here -->
+        </div>
+
+    </main>
+
+    <!-- Sticky Bottom Action Bar -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-slate-200 py-3 px-4 z-40 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+        <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+            <button onclick="resetCurrentUnit()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-100 transition">
+                Xóa đáp án
+            </button>
+            <div class="flex items-center gap-3">
+                <button onclick="toggleAllExplanations()" id="btn-toggle-exp" class="hidden px-4 py-2.5 rounded-xl bg-amber-100 text-amber-800 font-semibold text-sm hover:bg-amber-200 transition">
+                    Ẩn/Hiện giải thích
+                </button>
+                <button onclick="submitQuiz()" id="btn-submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-200 transition">
+                    Nộp bài & Chấm điểm
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Modal for Confirmation/Alert (No native alert/confirm) -->
+    <div id="custom-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl transform transition-all">
+            <h3 id="modal-title" class="text-lg font-bold text-slate-800">Thông báo</h3>
+            <p id="modal-message" class="text-slate-600 text-sm mt-2 leading-relaxed"></p>
+            <div id="modal-actions" class="mt-6 flex justify-end gap-3">
+                <!-- Buttons injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // DỮ LIỆU ĐẦY ĐỦ UNIT 1 (1-1, 1-2, 1-3) - CHỮ GIẢN THỂ
+        // ==========================================
+        const quizData = {
+            "1-1": {
+                title: "1-1 姓名、国籍、出生、年龄、性别、婚姻",
+                subtitle: "Họ tên, Quốc tịch, Nơi sinh, Tuổi tác, Giới tính, Hôn nhân",
+                sections: [
+                    {
+                        partTitle: "二、完成句子 (Hoàn thành câu - Câu 6 ~ 13)",
+                        type: "single",
+                        questions: [
+                            {
+                                id: 6,
+                                q: "他的名字是他父亲 ______ 的。",
+                                options: ["做", "选", "送", "订"],
+                                ans: 1, // B
+                                exp: "Đáp án đúng: B (选 - chọn/đặt). '名字是父亲选的' nghĩa là tên của anh ấy là do bố anh ấy chọn/đặt cho."
+                            },
+                            {
+                                id: 7,
+                                q: "他弟弟是在台湾 ______ 的。",
+                                options: ["生产", "产生", "发生", "出生"],
+                                ans: 3, // D
+                                exp: "Đáp án đúng: D (出生 - ra đời, sinh ra). Dùng cho người: '在台湾出生' (sinh ra ở Đài Loan). '生产' thường dùng cho sản xuất hàng hóa hoặc sản phụ sinh nở."
+                            },
+                            {
+                                id: 8,
+                                q: "她们是昨天从台北机场 ______ 到香港去的。",
+                                options: ["搬家", "出门", "出发", "出现"],
+                                ans: 2, // C
+                                exp: "Đáp án đúng: C (出发 - xuất phát). '从台北机场出发' nghĩa là xuất phát từ sân bay Đài Bắc."
+                            },
+                            {
+                                id: 9,
+                                q: "没想到李太太结婚才两年就跟先生 ______ 了。",
+                                options: ["分手", "离婚", "外遇", "恋爱"],
+                                ans: 1, // B
+                                exp: "Đáp án đúng: B (离婚 - ly hôn). Đã kết hôn ('结婚') thì chia tay gọi là '离婚' (ly hôn), còn '分手' dùng cho người yêu chưa cưới."
+                            },
+                            {
+                                id: 10,
+                                q: "跟银行申请信用卡，得填写一份个人 ______ 。",
+                                options: ["资料", "材料", "情报", "报告"],
+                                ans: 0, // A
+                                exp: "Đáp án đúng: A (资料 - tư liệu, thông tin). '个人资料' là thông tin cá nhân."
+                            },
+                            {
+                                id: 11,
+                                q: "在医院看病的 ______ 没得到病人的同意，医生是不可以公开的。",
+                                options: ["纪录", "登记", "填字", "文章"],
+                                ans: 0, // A
+                                exp: "Đáp án đúng: A (纪录 - ghi chép, hồ sơ). '看病的纪录' nghĩa là hồ sơ bệnh án / lịch sử khám bệnh."
+                            },
+                            {
+                                id: 12,
+                                q: "这次参加演讲比赛的学生 ______ 比上次多。",
+                                options: ["人数", "人员", "人口", "人家"],
+                                ans: 0, // A
+                                exp: "Đáp án đúng: A (人数 - số người). '学生人数' là số lượng học sinh."
+                            },
+                            {
+                                id: 13,
+                                q: "工作的机会大家都应该一样，不应该有男女 ______ 的不同。",
+                                options: ["双方", "性别", "证件", "亲人"],
+                                ans: 1, // B
+                                exp: "Đáp án đúng: B (性别 - giới tính). '男女性别的不同' là sự khác biệt về giới tính nam nữ."
+                            }
+                        ]
+                    },
+                    {
+                        partTitle: "三、选词填空 (Điền từ vào đoạn văn - Câu 14 ~ 23)",
+                        type: "cloze",
+                        passages: [
+                            {
+                                label: "Đoạn văn (一) - Câu 14 ~ 18",
+                                text: "我家附近有一个小公园，我在周末时都会跟着爷爷到公园去散步，一大早在那儿的人有 <u>(14)</u> 是中年人或老年人。<br>公园附近有一家医院，所以也常看见坐在轮椅上 <u>(15)</u> 太阳的病人，男女老少都有。小孩多半是由父母推着他们出来；推着年轻人的看起来不是同学、朋友，就是男女朋友；推着老人的，有年纪比较大的， <u>(16)</u> 是她先生或是他太太；有的是年轻人，是他的子女吗？有的看起来像是从外国来的看护工。<br>我看着他们，常常 <u>(17)</u> 他们之间是什么样的关系， <u>(18)</u> 他们是住在一起的吗？能来看他们、照顾他们的，应该都是关心他们的家人或是朋友吧！",
+                                questions: [
+                                    { id: 14, options: ["多半", "许多", "大多", "多少"], ans: 0, exp: "Đáp án: A (多半 - phần lớn, đa số). Cấu trúc '有＋多半＋是...' (có đến quá nửa là...)." },
+                                    { id: 15, options: ["照着", "看着", "晒着", "对着"], ans: 2, exp: "Đáp án: C (晒着 - phơi). Cụm từ '晒太阳' nghĩa là tắm nắng / phơi nắng." },
+                                    { id: 16, options: ["许多", "也许", "大半", "一半"], ans: 1, exp: "Đáp án: B (也许 - có lẽ). Dùng để phỏng đoán: 'có lẽ là chồng hoặc vợ của họ'." },
+                                    { id: 17, options: ["感觉", "感受", "觉得", "想像"], ans: 3, exp: "Đáp án: D (想像 - tưởng tượng, hình dung). Tác giả nhìn họ và thường tưởng tượng xem mối quan hệ giữa họ là gì." },
+                                    { id: 18, options: ["经常", "日常", "平常", "常常"], ans: 2, exp: "Đáp án: C (平常 - bình thường, ngày thường). Hỏi về trạng thái sinh hoạt thường ngày: 'Bình thường họ có sống chung với nhau không?'" }
+                                ]
+                            },
+                            {
+                                label: "Đoạn văn (二) - Câu 19 ~ 23",
+                                text: "护照是一个国家发给本国人民可以出入国境，可以到国外旅行、居住的身分证明和国籍证明。护照是一种官方的证明 <u>(19)</u> ，得到护照的人民，就可以在国外得到国家的外交 <u>(20)</u> 。<br>签证是本国人民和外国人要出入或是经过一个国家国境时的许可证明，跟护照同时使用。只有护照而没有签证，一般是不能 <u>(21)</u> 本国国境，或是去别的国家的。<br>护照和签证是两件 <u>(22)</u> 的事情，虽然有些国家不需要签证，可是需要签证的国家，只有护照没有签证，是没有办法进入的， <u>(23)</u> 没有护照也是不能办签证的。",
+                                questions: [
+                                    { id: 19, options: ["表格", "文件", "说明", "证物"], ans: 1, exp: "Đáp án: B (文件 - văn kiện, giấy tờ). '官方的证明文件' là giấy tờ chứng minh chính thức của nhà nước." },
+                                    { id: 20, options: ["保险", "保护", "保守", "保养"], ans: 1, exp: "Đáp án: B (保护 - bảo hộ, bảo vệ). '外交保护' là sự bảo hộ ngoại giao." },
+                                    { id: 21, options: ["走去", "走进", "走开", "离开"], ans: 3, exp: "Đáp án: D (离开 - rời khỏi). '离开本国国境' là xuất cảnh / rời khỏi biên giới nước mình." },
+                                    { id: 22, options: ["分不开", "合不来", "合得来", "合起来"], ans: 0, exp: "Đáp án: A (分不开 - không thể tách rời). Hộ chiếu và thị thực là hai thứ không thể tách rời nhau." },
+                                    { id: 23, options: ["虽然", "不但", "而且", "反而"], ans: 2, exp: "Đáp án: C (而且 - hơn nữa, và). Bổ sung thêm ý: hơn nữa không có hộ chiếu thì cũng không thể xin thị thực." }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        partTitle: "四、材料阅读 (Đọc hiểu tài liệu - Câu 24 ~ 27)",
+                        type: "reading",
+                        passages: [
+                            {
+                                label: "(一) 名片 (Danh thiếp) - Câu 24",
+                                contentHtml: `
+                                    <div class="bg-slate-50 border-2 border-slate-300 rounded-xl p-5 max-w-md mx-auto shadow-sm chinese-text">
+                                        <div class="text-lg font-bold text-indigo-800 border-b border-slate-200 pb-2 mb-3">全球网路资讯研究中心</div>
+                                        <div class="flex justify-between items-baseline mb-3">
+                                            <span class="text-2xl font-bold text-slate-900">林保文</span>
+                                            <span class="text-sm font-medium text-slate-600 bg-slate-200 px-2.5 py-0.5 rounded">设计工程师</span>
+                                        </div>
+                                        <div class="text-sm text-slate-700 space-y-1">
+                                            <p><strong>手机：</strong>0943587321</p>
+                                            <p><strong>E-mail：</strong>MTC.online.service@gmail.com</p>
+                                            <p><strong>地址：</strong>台北市和平东路六段127号12楼（亚东工业城）</p>
+                                        </div>
+                                    </div>
+                                `,
+                                questions: [
+                                    {
+                                        id: 24,
+                                        q: "下面哪一个资讯是这张名片没有的？",
+                                        options: ["公司在什么地方", "是什么样的公司", "什么学校毕业的", "是做什么工作的"],
+                                        ans: 2, // C
+                                        exp: "Đáp án: C. Danh thiếp có địa chỉ công ty (A), tên/loại hình công ty (B), chức vụ kỹ sư thiết kế (D), nhưng KHÔNG đề cập tốt nghiệp trường nào (C)."
+                                    }
+                                ]
+                            },
+                            {
+                                label: "(二) 表格 (Biểu mẫu thông tin) - Câu 25 ~ 27",
+                                contentHtml: `
+                                    <div class="overflow-x-auto">
+                                        <table class="w-full text-sm text-left border-collapse border border-slate-300 chinese-text">
+                                            <tbody>
+                                                <tr class="border-b border-slate-300">
+                                                    <th class="bg-slate-100 p-2.5 font-semibold w-1/5 border-r border-slate-300">姓名</th>
+                                                    <td class="p-2.5 w-3/10 border-r border-slate-300">李心宜</td>
+                                                    <th class="bg-slate-100 p-2.5 font-semibold w-1/5 border-r border-slate-300">出生日期</th>
+                                                    <td class="p-2.5 w-3/10">1987年1月20日</td>
+                                                </tr>
+                                                <tr class="border-b border-slate-300">
+                                                    <th class="bg-slate-100 p-2.5 font-semibold border-r border-slate-300">性别</th>
+                                                    <td class="p-2.5 border-r border-slate-300">女</td>
+                                                    <th class="bg-slate-100 p-2.5 font-semibold border-r border-slate-300">血型</th>
+                                                    <td class="p-2.5">O型</td>
+                                                </tr>
+                                                <tr class="border-b border-slate-300">
+                                                    <th class="bg-slate-100 p-2.5 font-semibold border-r border-slate-300">婚姻状况</th>
+                                                    <td class="p-2.5 border-r border-slate-300">未婚</td>
+                                                    <th class="bg-slate-100 p-2.5 font-semibold border-r border-slate-300">国籍</th>
+                                                    <td class="p-2.5">中华民国</td>
+                                                </tr>
+                                                <tr class="border-b border-slate-300">
+                                                    <th class="bg-slate-100 p-2.5 font-semibold border-r border-slate-300">身分证字号</th>
+                                                    <td class="p-2.5 border-r border-slate-300">A202333444</td>
+                                                    <th class="bg-slate-100 p-2.5 font-semibold border-r border-slate-300">电子邮件信箱</th>
+                                                    <td class="p-2.5">lee@gmail.com</td>
+                                                </tr>
+                                                <tr class="border-b border-slate-300">
+                                                    <th class="bg-slate-100 p-2.5 font-semibold border-r border-slate-300">通讯住址</th>
+                                                    <td class="p-2.5 border-r border-slate-300">台北市东义路3号</td>
+                                                    <th class="bg-slate-100 p-2.5 font-semibold border-r border-slate-300">护照号码</th>
+                                                    <td class="p-2.5">888800850</td>
+                                                </tr>
+                                                <tr>
+                                                    <th class="bg-slate-100 p-2.5 font-semibold border-r border-slate-300">学历</th>
+                                                    <td class="p-2.5 border-r border-slate-300">台湾大学商学系毕</td>
+                                                    <th class="bg-slate-100 p-2.5 font-semibold border-r border-slate-300">经历</th>
+                                                    <td class="p-2.5">便利商店店长</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                `,
+                                questions: [
+                                    {
+                                        id: 25,
+                                        q: "我应该怎么称呼李心宜才对？",
+                                        options: ["李小姐", "李太太", "李妈妈", "李老师"],
+                                        ans: 0, // A
+                                        exp: "Đáp án: A (李小姐 - Cô Lý). Bảng ghi giới tính Nữ (女) và tình trạng hôn nhân Chưa kết hôn (未婚)."
+                                    },
+                                    {
+                                        id: 26,
+                                        q: "我想跟李心宜联络，我应该知道她的什么资讯？",
+                                        options: ["姓名性别", "通讯住址", "学历经历", "护照号码"],
+                                        ans: 1, // B
+                                        exp: "Đáp án: B (通讯住址 - Địa chỉ liên lạc). Để liên lạc thì cần địa chỉ liên lạc hoặc email."
+                                    },
+                                    {
+                                        id: 27,
+                                        q: "这个表格是李心宜的什么文件？",
+                                        options: ["毕业证书", "工作证明", "旅行证明", "个人资料"],
+                                        ans: 3, // D
+                                        exp: "Đáp án: D (个人资料 - Thông tin cá nhân / Sơ yếu lý lịch)."
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        partTitle: "五、短文阅读 (Đọc hiểu đoạn văn - Câu 28 ~ 30)",
+                        type: "reading",
+                        passages: [
+                            {
+                                label: "Đoạn văn đọc hiểu",
+                                contentHtml: `
+                                    <div class="bg-amber-50/60 border border-amber-200/80 rounded-xl p-5 text-slate-800 chinese-text space-y-3">
+                                        <p>　　不久以前，一般人的基本观念还是人人都要结婚、家家都要生孩子的。近年来，不愿意结婚，或是结了婚不要孩子的年轻人却越来越多了。有份报告说，有一些八○年代后出生的人，甚至开始流行「结婚不是必要的」、「结婚只是许多生活方式中的一种」的想法，而「同居」在一些青少年的观念中也越来越普遍。</p>
+                                        <p>　　现在媒体更是主动邀请一般民众参加谈话性节目，让大家上节目来谈、来讨论「感情、婚姻、两性关系」这类的话题。这样的情况让我们知道年轻人不但愿意跟别人谈个人的感情生活，也愿意把他们对婚姻、对两性之间的看法在公开的场合跟大家谈。</p>
+                                        <p>　　可是年轻人愿意公开跟大家谈的话题，却不见得愿意跟父母谈，这又是为什么呢？在传统保守的观念中，父母关心自己的孩子，对孩子有太多的期待，希望他们是最好的，总担心他们表现不够好，可是又担心他们受苦、受伤害，这样的担心让父母在不知不觉中表现出着急的样子，让他们对孩子不够有耐心。孩子当然就不愿跟父母谈了。</p>
+                                        <p>　　不管怎么样，从许多经验中知道，一个人再聪明、生活经验再丰富，一碰到感情的问题，不见得都知道怎么做、怎么处理，还是需要多听、多了解别人的经验，来帮助自己做选择、做决定。</p>
+                                    </div>
+                                `,
+                                questions: [
+                                    {
+                                        id: 28,
+                                        q: "从这段短文来看，近年来年轻人对婚姻的看法哪一个是对的？",
+                                        options: ["结婚必须生孩子", "生孩子必须结婚", "要生孩子不要结婚", "结婚生孩子都不是必须的"],
+                                        ans: 3, // D
+                                        exp: "Đáp án: D. Đoạn 1 nêu rõ: người trẻ không muốn kết hôn hoặc kết hôn nhưng không sinh con ngày càng nhiều, coi 'kết hôn không phải là điều bắt buộc'."
+                                    },
+                                    {
+                                        id: 29,
+                                        q: "从这段短文来看，年轻人不愿意跟父母谈，是因为父母怎么了？",
+                                        options: ["太容易受伤害", "担心自己不够好", "对孩子太有耐心", "对孩子太关心、太担心"],
+                                        ans: 3, // D
+                                        exp: "Đáp án: D. Đoạn 3 giải thích: Cha mẹ quan tâm con cái, kỳ vọng quá nhiều và luôn lo lắng con chịu khổ/tổn thương nên tỏ ra sốt ruột, thiếu kiên nhẫn."
+                                    },
+                                    {
+                                        id: 30,
+                                        q: "从这段短文来看，主要谈的是什么？",
+                                        options: ["年轻人的感情问题", "父母子女的感情问题", "怎么尊重别人的选择", "媒体谈话性节目的话题"],
+                                        ans: 0, // A
+                                        exp: "Đáp án: A (Vấn đề tình cảm/hôn nhân của giới trẻ và cách họ đối diện, chia sẻ về nó)."
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            "1-2": {
+                title: "1-2 职业、宗教、信仰、家人、喜恶、外貌",
+                subtitle: "Nghề nghiệp, Tôn giáo, Tín ngưỡng, Gia đình, Sở thích, Ngoại hình",
+                sections: [
+                    {
+                        partTitle: "二、完成句子 (Hoàn thành câu - Câu 6 ~ 13)",
+                        type: "single",
+                        questions: [
+                            {
+                                id: 6,
+                                q: "李伯伯的女儿瘦瘦小小的，心目中的 ______ 工作却是棒球教练。",
+                                options: ["想像", "理想", "梦想", "幻想"],
+                                ans: 1, // B
+                                exp: "Đáp án: B (理想 - lý tưởng). '理想工作' là công việc lý tưởng."
+                            },
+                            {
+                                id: 7,
+                                q: "他喜欢看电影，他觉得看电影最大的 ______ 就是学会安静地观察与欣赏四周的人。",
+                                options: ["反应", "影响", "优点", "收获"],
+                                ans: 3, // D
+                                exp: "Đáp án: D (收获 - thu hoạch, điều gặt hái được). Thu hoạch lớn nhất từ việc xem phim là học được cách quan sát mọi người."
+                            },
+                            {
+                                id: 8,
+                                q: "他从小就爱 ______ 各类小说，尤其是跟历史有关的。",
+                                options: ["读书", "阅读", "阅览", "展览"],
+                                ans: 1, // B
+                                exp: "Đáp án: B (阅读 - đọc). '阅读小说' là đọc tiểu thuyết ('读书' là động từ ly hợp không mang tân ngữ trực tiếp phía sau như vậy)."
+                            },
+                            {
+                                id: 9,
+                                q: "他的个性很害羞，也不太会 ______ 自己的感情，所以朋友没几个。",
+                                options: ["表面", "表达", "表现", "表演"],
+                                ans: 1, // B
+                                exp: "Đáp án: B (表达 - biểu đạt, bày tỏ). '表达感情' là bày tỏ tình cảm."
+                            },
+                            {
+                                id: 10,
+                                q: "为了要 ______ 他对父母的感谢，他要在父母结婚纪念日那天亲手做大餐。",
+                                options: ["发表", "表现", "表演", "表示"],
+                                ans: 3, // D
+                                exp: "Đáp án: D (表示 - biểu thị, bày tỏ). '表示感谢' là bày tỏ lòng biết ơn."
+                            },
+                            {
+                                id: 11,
+                                q: "李木兰在画画方面的 ______ 非常优秀。",
+                                options: ["表达", "表现", "表演", "表示"],
+                                ans: 1, // B
+                                exp: "Đáp án: B (表现 - sự thể hiện, thành tích). Sự thể hiện của cô ấy trong lĩnh vực hội họa rất xuất sắc."
+                            },
+                            {
+                                id: 12,
+                                q: "你知道在年底的感恩活动大家都得上台 ______ 拿手的才艺吗？",
+                                options: ["表达", "代表", "表演", "表示"],
+                                ans: 2, // C
+                                exp: "Đáp án: C (表演 - biểu diễn). '上台表演才艺' là lên sân khấu biểu diễn tài lẻ."
+                            },
+                            {
+                                id: 13,
+                                q: "其实个人生活上真的用得到的东西并不多，但买的往往超过基本 ______ 。",
+                                options: ["要求", "需求", "请求", "需要"],
+                                ans: 1, // B
+                                exp: "Đáp án: B (需求 - nhu cầu). '基本需求' là nhu cầu cơ bản."
+                            }
+                        ]
+                    },
+                    {
+                        partTitle: "三、选词填空 (Điền từ vào đoạn văn - Câu 14 ~ 23)",
+                        type: "cloze",
+                        passages: [
+                            {
+                                label: "Đoạn văn (一) - Câu 14 ~ 18",
+                                text: "其实今天起得并不算早，但是我很 <u>(14)</u> 能在多雨的冬日早晨，看到暖暖的太阳在河边升起，我迅速地拿出手机拍下这美丽的太阳。<br>我的手机除了用来 <u>(15)</u> 和照相以外，其他的功能我都很少使用。现代人为了工作忙得连吃饭时间都没有，更别说是写日记了， <u>(16)</u> 不少人使用手机照相的功能把日常生活 <u>(17)</u> 下来，而这也慢慢就变成多数人的习惯了。<br>有些朋友喜欢把自拍的照片放在脸书上，不过这种自拍的事我可不习惯，虽然是这样，我还是把照片放在脸书相簿里，把照片中发生的事用文字 <u>(18)</u> 下来，这就是我手机上的照片日记。",
+                                questions: [
+                                    { id: 14, options: ["幸运", "幸福", "幸亏", "幸好"], ans: 0, exp: "Đáp án: A (幸运 - may mắn). '我很幸运能...' (Tôi rất may mắn có thể...)." },
+                                    { id: 15, options: ["想像", "联想", "联合", "联络"], ans: 3, exp: "Đáp án: D (联络 - liên lạc). Điện thoại dùng để liên lạc và chụp ảnh." },
+                                    { id: 16, options: ["因此", "因为", "原因", "并且"], ans: 0, exp: "Đáp án: A (因此 - vì vậy, cho nên). Chỉ kết quả." },
+                                    { id: 17, options: ["派", "拍", "打", "搭"], ans: 1, exp: "Đáp án: B (拍 - chụp). '把日常生活拍下来' (chụp lại cuộc sống thường ngày)." },
+                                    { id: 18, options: ["记忆", "记录", "记住", "登记"], ans: 1, exp: "Đáp án: B (记录 - ghi chép lại). '用文字记录下来' (dùng chữ viết ghi chép lại)." }
+                                ]
+                            },
+                            {
+                                label: "Đoạn văn (二) - Câu 19 ~ 23",
+                                text: "有一个南半球有名的环保品牌，他们的设计师来自一个手工创作的家庭，母亲是有名的裁缝师，爷爷做家具，这品牌大大小小的 <u>(19)</u> 都是她亲手创作的。她从小就喜欢随手拿身边的东西变出新的花样，总是有人问她这些手工 <u>(20)</u> 卖不卖？因此家人和朋友都希望她能做出一个新的而且是环保的手作品牌。<br>她认为这样的环保品牌多少会给周围的人 <u>(21)</u> 幸福或改变，但还得看每个人自己的选择。而为了环保，在买东西以前，她提出几个 <u>(22)</u> ：一、想想是不是真的有需要？能不能借得到？或是旧东西能修好吗？二、考虑价钱，还有能够使用多久？三、考虑买二手货，可 <u>(23)</u> 生活中的废弃物。四、买在地产品，缩短运送里程。五、任何物品在丢弃以前可以考虑送人或者改造再利用。",
+                                questions: [
+                                    { id: 19, options: ["设计", "布置", "资料", "材料"], ans: 0, exp: "Đáp án: A (设计 - thiết kế). Các thiết kế lớn nhỏ của thương hiệu này đều do cô ấy tự tay sáng tạo." },
+                                    { id: 20, options: ["作品", "作业", "制作", "生产"], ans: 0, exp: "Đáp án: A (作品 - tác phẩm). '手工作品' là tác phẩm thủ công." },
+                                    { id: 21, options: ["带给", "带走", "带来", "带去"], ans: 0, exp: "Đáp án: A (带给 - đem lại cho). '给周围的人带给幸福' (đem lại hạnh phúc cho những người xung quanh)." },
+                                    { id: 22, options: ["意见", "计画", "打算", "建议"], ans: 3, exp: "Đáp án: D (建议 - kiến nghị, lời khuyên). '提出几个建议' (đưa ra vài lời khuyên)." },
+                                    { id: 23, options: ["减低", "减少", "减量", "减轻"], ans: 1, exp: "Đáp án: B (减少 - giảm bớt). '减少废弃物' (giảm bớt rác thải)." }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        partTitle: "四、材料阅读 (Đọc hiểu tài liệu - Câu 24 ~ 27)",
+                        type: "reading",
+                        passages: [
+                            {
+                                label: "(一) 公车上的文章 (Bài viết trên xe buýt) - Câu 24 ~ 25",
+                                contentHtml: `
+                                    <div class="bg-sky-50 border border-sky-200 rounded-xl p-5 text-slate-800 chinese-text space-y-3">
+                                        <p class="font-bold text-sky-900">你有时间休息或运动吗？还是已经习惯了每天忙进忙出？</p>
+                                        <p>　　一般人上了公车、捷运以后大都在玩手机，像是网路游戏、传简讯、即时通讯什么的，不过也有人喜欢听音乐、看书、看报、看杂志，也有人习惯闭着眼睛休息或小睡一会儿，甚至也有人只是对着窗外发呆。不管在车上做什么，反正搭公共交通工具就能享受这种幸福，既便利又安全，走到捷运站还能散步健身，而且使用悠游卡搭乘捷运后的两小时内再转搭公车，车票只要半价。</p>
+                                        <p>　　虽然自己开车或是骑摩托车，既省时，也相当便利，但是非专心注意自己车子左右两边的车辆不可。当然每个人习惯不同，如果时间足够，搭大众交通工具是最划得来的，并且还能享受片刻宁静。</p>
+                                    </div>
+                                `,
+                                questions: [
+                                    {
+                                        id: 24,
+                                        q: "下面哪一个说法是对的？",
+                                        options: ["时间不够时坐捷运最好", "搭公车时传简讯可以半价", "搭捷运时不可以上网聊天", "骑车、开车时得更加小心两边车辆"],
+                                        ans: 3, // D
+                                        exp: "Đáp án: D. Đoạn 2 viết: '但是非专心注意自己车子左右两边的车辆不可' (nhưng bắt buộc phải tập trung chú ý xe cộ hai bên)."
+                                    },
+                                    {
+                                        id: 25,
+                                        q: "下面哪一个说法是这段文章上说的？",
+                                        options: ["搭捷运比开车、骑车安全", "走路既能运动，又节省交通费", "骑车、开车比坐捷运便利多了", "先搭公车再转搭捷运可以打对折"],
+                                        ans: 0, // A
+                                        exp: "Đáp án: A. Bài viết nói đi phương tiện công cộng '既便利又安全' (vừa tiện lợi vừa an toàn), còn tự lái xe phải chú ý xe hai bên. (Lưu ý D sai vì bài nói đi tàu điện MRT rồi chuyển sang xe buýt mới được giảm nửa giá)."
+                                    }
+                                ]
+                            },
+                            {
+                                label: "(二) 传单 (Tờ rơi tuyển tình nguyện viên) - Câu 26 ~ 27",
+                                contentHtml: `
+                                    <div class="bg-rose-50 border-2 border-rose-200 rounded-xl p-5 text-slate-800 chinese-text">
+                                        <div class="text-center border-b border-rose-200 pb-3 mb-3">
+                                            <p class="text-sm font-semibold text-rose-600">大心医院儿童部门非常需要您的帮忙</p>
+                                            <h4 class="text-xl font-bold text-rose-900 mt-1">我要报名当志工！</h4>
+                                        </div>
+                                        <div class="space-y-2 text-sm">
+                                            <p><strong>1. 报名期间：</strong>即日起至4月11日止</p>
+                                            <p><strong>2. 报名方式：</strong><br>
+                                            （1）请到下方网页直接填写报名表。<br>
+                                            （2）书面资料通过后，将于报名结束后三日内在网站公布录取名单并个别电邮通知录取者。</p>
+                                            <p><strong>3. 申请流程：</strong><br>
+                                            填好报名资料 → 资料审查 → 名单公布 → 基础训练（关心倾听训练72小时） → 实习（72小时） → 正式志工</p>
+                                            <p class="pt-2 text-rose-800 font-medium">联络专线：02-3456-7890#18 陈小姐<br>
+                                            网址：http://www.bishengyiyuanertong.com</p>
+                                        </div>
+                                    </div>
+                                `,
+                                questions: [
+                                    {
+                                        id: 26,
+                                        q: "下面哪一个不是大心医院儿童部门志工在做的事？",
+                                        options: ["写卡片给病童", "说故事给病童听", "带病童回家过年", "又唱又跳地表演"],
+                                        ans: 2, // C
+                                        exp: "Đáp án: C (Đưa bệnh nhi về nhà ăn Tết). Tình nguyện viên tại bệnh viện chỉ hoạt động trong bệnh viện (viết thiệp, kể chuyện, biểu diễn), không thể đưa bệnh nhi về nhà."
+                                    },
+                                    {
+                                        id: 27,
+                                        q: "有关报名志工的事，下面哪一个是对的？",
+                                        options: ["直接电话报名", "4月11日开始报名", "收到资料就马上成为志工", "被录取的人可以在网站上看到名单"],
+                                        ans: 3, // D
+                                        exp: "Đáp án: D. Tờ rơi ghi: '将于报名结束后三日内在网站公布录取名单' (sẽ công bố danh sách trúng tuyển trên trang web)."
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        partTitle: "五、短文阅读 (Đọc hiểu đoạn văn - Câu 28 ~ 30)",
+                        type: "reading",
+                        passages: [
+                            {
+                                label: "Đoạn văn đọc hiểu",
+                                contentHtml: `
+                                    <div class="bg-amber-50/60 border border-amber-200/80 rounded-xl p-5 text-slate-800 chinese-text space-y-3">
+                                        <p>　　林安华刚从专科学校毕业时，寄了三十多封履历表给大型的广告公司，但是都没有消息，只好先到一家小型的广告公司上班。白天认真工作，晚上进修，一方面也到处打听理想的公司。后来才知道这些大公司都很重视学历。</p>
+                                        <p>　　但是他不放弃，还是继续找进大公司的机会。在毕业两年后，他终于进入大型公司，可是副总经理很看不起他的学历，还问他留过学吗？他老老实实回答没有。隔天开始他每天只睡四小时，一定要让自己在工作上超过昨天的自己和上司的期待。他天天早出晚归，好不容易几年后变成小主管了。</p>
+                                        <p>　　不过他还是没办法证明学历不重要，因为几个有硕、博士学历的同事，能力没他好，却都已经超过他，去负责更重要的工作了。于是在三十岁时，他给了自己一个大礼物——去北美洲游学。回国后，他决定念硕士。念书时放慢脚步，他才发现原来毕业后辛苦工作的那十年，除了工作，什么也没得到。结果硕士毕业后，他不再做广告设计，而那张漂亮的文凭到现在一次也没用上。</p>
+                                    </div>
+                                `,
+                                questions: [
+                                    {
+                                        id: 28,
+                                        q: "下面哪一个是这段短文的意思？",
+                                        options: ["其实文凭代表能力", "只有靠文凭才能进大公司", "为了变成主管，非念博士不可", "其实最高学历不见得等于实际能力"],
+                                        ans: 3, // D
+                                        exp: "Đáp án: D. Đoạn 3 nhắc đến việc vài đồng nghiệp có bằng Thạc sĩ, Tiến sĩ nhưng năng lực không bằng anh ấy ('能力没他好'), chứng tỏ bằng cấp cao không đồng nghĩa với năng lực thực tế."
+                                    },
+                                    {
+                                        id: 29,
+                                        q: "依照上面这段短文的内容，下面哪一个是对的？",
+                                        options: ["他好不容易才念完博士", "其实他三十岁以前就念完硕士了", "他努力得到硕士文凭，但后来都没用上", "他三十岁时，给自己一个机会到国外留学，得到博士文凭"],
+                                        ans: 2, // C
+                                        exp: "Đáp án: C. Câu cuối bài: '结果硕士毕业后，他不再做广告设计，而那张漂亮的文凭到现在一次也没用上。'"
+                                    },
+                                    {
+                                        id: 30,
+                                        q: "依照上面这段短文的内容，下面哪一个是对的？",
+                                        options: ["只要有高学历的文凭就一定能找到好工作", "念了很多年书以后，他才发现自己一无所有", "由于副总经理看不起他的学经历，他就立刻出国留学", "由于上司看不起，因此他决定减少睡觉时间，在工作上超越自己"],
+                                        ans: 3, // D
+                                        exp: "Đáp án: D. Đoạn 2: Vì Phó tổng giám đốc coi thường học vấn của anh, ngày hôm sau anh bắt đầu chỉ ngủ 4 tiếng mỗi ngày để nỗ lực vượt qua chính mình và kỳ vọng của cấp trên."
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            "1-3": {
+                title: "1-3 居住型态、房间设备、费用",
+                subtitle: "Hình thức cư trú, Trang thiết bị phòng ở, Chi phí",
+                sections: [
+                    {
+                        partTitle: "二、完成句子 (Hoàn thành câu - Câu 6 ~ 13)",
+                        type: "single",
+                        questions: [
+                            {
+                                id: 6,
+                                q: "几个年轻人合租一间房子是常有的事，像这间房子就分租给三个房客，一个在念大学， ______ 两个都在上班。",
+                                options: ["其中", "其他", "别的", "加上"],
+                                ans: 1, // B
+                                exp: "Đáp án: B (其他 - những người khác / số còn lại). Có 3 người thuê, 1 người đang học đại học, 2 người còn lại ('其他两个') đều đang đi làm."
+                            },
+                            {
+                                id: 7,
+                                q: "社会上选择一个人住的老年人越来越多，他们 ______ 照顾自己，不必等别人来照顾他们。",
+                                options: ["能够", "需要", "答应", "同意"],
+                                ans: 0, // A
+                                exp: "Đáp án: A (能够 - có thể, có khả năng). Họ có khả năng tự chăm sóc bản thân."
+                            },
+                            {
+                                id: 8,
+                                q: "王先生、王太太买不起房子， ______ 跟父母住在一起。",
+                                options: ["同时", "曾经", "早晚", "目前"],
+                                ans: 3, // D
+                                exp: "Đáp án: D (目前 - hiện tại, trước mắt). Hiện tại chưa mua nổi nhà nên sống cùng bố mẹ."
+                            },
+                            {
+                                id: 9,
+                                q: "因为台湾的天气比较热，所以装暖气的房子不像装冷气的 ______ 多。",
+                                options: ["那么", "怎么", "同样", "一样"],
+                                ans: 0, // A
+                                exp: "Đáp án: A (那么 - như thế, đến thế). Cấu trúc so sánh phủ định: 'A 不像 B 那么 + Adj' (A không ... như B)."
+                            },
+                            {
+                                id: 10,
+                                q: "小张 ______ 没有浴室的房间，为了过得舒服一点，他租了一间带浴室的套房。",
+                                options: ["买不到", "住不下", "租不起", "住不惯"],
+                                ans: 3, // D
+                                exp: "Đáp án: D (住不惯 - ở không quen). Tiểu Trương ở không quen phòng không có nhà tắm riêng."
+                            },
+                            {
+                                id: 11,
+                                q: "房东先生，请问房租 ______ 水电费？",
+                                options: ["收不收", "加不加", "包不包", "带不带"],
+                                ans: 2, // C
+                                exp: "Đáp án: C (包不包 - có bao gồm không). '包水电' là bao gồm tiền điện nước."
+                            },
+                            {
+                                id: 12,
+                                q: "这个大楼有免费的健身房，住在这里的人都可以 ______ 使用。",
+                                options: ["自信", "自然", "自动", "自由"],
+                                ans: 3, // D
+                                exp: "Đáp án: D (自由 - tự do, thoải mái). Người sống ở đây đều có thể tự do sử dụng phòng gym miễn phí."
+                            },
+                            {
+                                id: 13,
+                                q: "房租多少跟房子在哪一个 ______ 有很大的关系。",
+                                options: ["地区", "郊区", "土地", "地址"],
+                                ans: 0, // A
+                                exp: "Đáp án: A (地区 - khu vực). Giá thuê nhà có liên quan lớn đến việc căn nhà nằm ở khu vực nào."
+                            }
+                        ]
+                    },
+                    {
+                        partTitle: "三、选词填空 (Điền từ vào đoạn văn - Câu 14 ~ 23)",
+                        type: "cloze",
+                        passages: [
+                            {
+                                label: "Đoạn văn (一) - Câu 14 ~ 18",
+                                text: "大学附近到处都找得到租屋广告墙，上面 <u>(14)</u> 着各种各样的出租广告。不过房子的真实 <u>(15)</u> 怎么样，必须去现场看才知道。看房子时，最好两个人一起去比较安全。在跟房东 <u>(16)</u> 以前要先问清楚，除了月租，每个月 <u>(17)</u> 还有哪些费用要付，像水费、电费、网路费等。一般来说，房客还得放一笔钱在房东那里，差不多是两个月的租金。等约 <u>(18)</u> 了以后，房东拿回房子跟钥匙，才会把那笔钱还给房客。",
+                                questions: [
+                                    { id: 14, options: ["放", "填", "贴", "挂"], ans: 2, exp: "Đáp án: C (贴 - dán). Trên tường dán đầy các tờ quảng cáo cho thuê nhà." },
+                                    { id: 15, options: ["表现", "程度", "情况", "态度"], ans: 2, exp: "Đáp án: C (情况 - tình hình, tình trạng thực tế). Tình trạng thực tế của căn nhà ra sao phải đến tận nơi xem mới biết." },
+                                    { id: 16, options: ["签约", "预约", "约好", "约会"], ans: 0, exp: "Đáp án: A (签约 - ký hợp đồng). Trước khi ký hợp đồng với chủ nhà cần hỏi rõ chi phí." },
+                                    { id: 17, options: ["从来", "到底", "真正", "完全"], ans: 1, exp: "Đáp án: B (到底 - rốt cuộc). Hỏi rõ xem rốt cuộc mỗi tháng còn phải trả những khoản phí nào." },
+                                    { id: 18, options: ["过期", "过去", "到期", "改期"], ans: 2, exp: "Đáp án: C (到期 - đến hạn, hết hạn hợp đồng). Đợi khi hợp đồng hết hạn, chủ nhà lấy lại nhà và chìa khóa sẽ trả lại tiền cọc." }
+                                ]
+                            },
+                            {
+                                label: "Đoạn văn (二) - Câu 19 ~ 23",
+                                text: "一般人要买房子，最常想到的，就是能不能用最少的时间从 <u>(19)</u> 到市中心去。在 <u>(20)</u> 交通工具越来越方便的今天，一般人住的选择也就越来越广，离市中心可以越来越远。有一 <u>(21)</u> 最新的研究报告指出，从自家到市区（或工作地区），现代人愿意花的时间大概是45分钟。拿大台北地区来说，要是你肯花45分钟上下班，你可以住在像林口、淡水这些地方，不但有很多新的建设，生活环境好得多，房子也 <u>(22)</u> 便宜。这几年，这些地方的居住 <u>(23)</u> 越来越多，交通就是一个重要的原因。",
+                                questions: [
+                                    { id: 19, options: ["屋子", "房间", "到处", "住处"], ans: 3, exp: "Đáp án: D (住处 - nơi ở, chỗ ở). Đi từ chỗ ở đến trung tâm thành phố." },
+                                    { id: 20, options: ["个个", "个人", "各式", "各位"], ans: 2, exp: "Đáp án: C (各式 - các loại, đủ kiểu). '各式交通工具' là các loại phương tiện giao thông." },
+                                    { id: 21, options: ["篇", "科", "张", "段"], ans: 0, exp: "Đáp án: A (篇 - lượng từ cho bài viết, báo cáo). '一篇研究报告' (một bản báo cáo nghiên cứu)." },
+                                    { id: 22, options: ["比", "较", "会", "变"], ans: 1, exp: "Đáp án: B (较 - tương đối, khá). '房子也较便宜' (nhà cửa cũng rẻ hơn / tương đối rẻ)." },
+                                    { id: 23, options: ["人民", "人家", "人口", "人们"], ans: 2, exp: "Đáp án: C (人口 - dân số, số người cư trú). '居住人口' là dân số cư trú." }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        partTitle: "四、材料阅读 (Đọc hiểu tài liệu - Câu 24 ~ 28)",
+                        type: "reading",
+                        passages: [
+                            {
+                                label: "(一) 告示 (Thông báo căn hộ cho thuê theo ngày) - Câu 24 ~ 25",
+                                contentHtml: `
+                                    <div class="bg-emerald-50 border-2 border-emerald-200 rounded-xl p-5 text-slate-800 chinese-text">
+                                        <h4 class="text-lg font-bold text-emerald-900 border-b border-emerald-200 pb-2 mb-3 text-center">日租公寓</h4>
+                                        <ul class="space-y-2 text-sm">
+                                            <li>★ 一楼的房间没有有线网路。欢迎WI-FI或上网型手机用户！</li>
+                                            <li>★ 二楼到四楼的房间都有有线网路，当天立刻可使用！</li>
+                                            <li>★ 二楼房间只供女生入住。</li>
+                                            <li>★ 房间内不提供任何个人用品。</li>
+                                            <li class="font-bold text-emerald-800 pt-1">入住时间：下午三点至次日十一点。</li>
+                                        </ul>
+                                    </div>
+                                `,
+                                questions: [
+                                    {
+                                        id: 24,
+                                        q: "关于这间日租公寓，下面哪一个是对的？",
+                                        options: ["女生只能住在二楼的房间", "任何个人用品都不必自己准备", "住客最慢第二天十一点以前要离开", "一楼到四楼的房间，男生女生都可以住"],
+                                        ans: 2, // C
+                                        exp: "Đáp án: C. Thời gian ở đến 11 giờ trưa hôm sau ('次日十一点'), tức muộn nhất 11h ngày hôm sau phải trả phòng."
+                                    },
+                                    {
+                                        id: 25,
+                                        q: "在这里可以使用网路吗？",
+                                        options: ["二楼到四楼都可以用WI-FI", "住在一楼的完全没有网路可用", "有上网型手机的才可以住在一楼", "二楼到四楼一住进去马上就可以用网路"],
+                                        ans: 3, // D
+                                        exp: "Đáp án: D. Thông báo ghi: '二楼到四楼的房间都有有线网路，当天立刻可使用！' (Tầng 2 đến tầng 4 đều có mạng dây, nhận phòng là dùng được ngay)."
+                                    }
+                                ]
+                            },
+                            {
+                                label: "(二) 广告 (Quảng cáo cho thuê phòng) - Câu 26 ~ 28",
+                                contentHtml: `
+                                    <div class="bg-indigo-50 border-2 border-indigo-200 rounded-xl p-5 text-slate-800 chinese-text">
+                                        <h4 class="text-lg font-bold text-indigo-900 border-b border-indigo-200 pb-2 mb-3">出租房间</h4>
+                                        <p class="text-sm font-semibold text-indigo-800 mb-3">电梯大楼A型单人房一间（可住两人）／不与房东同住／月租包网路不包水电</p>
+                                        <div class="bg-white/80 rounded-lg p-3 border border-indigo-100 text-sm">
+                                            <p class="font-bold text-slate-700 mb-1">单人房设备：</p>
+                                            <p class="text-slate-600">对外窗・双人床・空调・衣柜・单门小冰箱・书桌椅子・有线网路・有线电视</p>
+                                        </div>
+                                    </div>
+                                `,
+                                questions: [
+                                    {
+                                        id: 26,
+                                        q: "关于这个要出租的房间，哪一个是对的？",
+                                        options: ["带家具", "只能住一名房客", "跟房东住在一起", "一共有两个房间要出租"],
+                                        ans: 0, // A
+                                        exp: "Đáp án: A (带家具 - có kèm nội thất). Phòng có sẵn giường đôi, tủ quần áo, bàn ghế, tủ lạnh, điều hòa..."
+                                    },
+                                    {
+                                        id: 27,
+                                        q: "下面哪一个设备是这个房间没有的？",
+                                        options: ["电梯", "电脑", "窗户", "冷气"],
+                                        ans: 1, // B
+                                        exp: "Đáp án: B (电脑 - máy vi tính). Trong danh sách thiết bị chỉ có mạng dây ('有线网路') và TV cáp ('有线电视'), không có máy tính."
+                                    },
+                                    {
+                                        id: 28,
+                                        q: "小王想要租这个房间，他应该注意什么？",
+                                        options: ["他不能看电视", "他不能找一个室友", "他每个月要付租金跟网路费", "他每个月要付租金跟水电费"],
+                                        ans: 3, // D
+                                        exp: "Đáp án: D. Quảng cáo ghi '月租包网路不包水电' (tiền thuê tháng bao gồm mạng nhưng không bao gồm điện nước), nên phải trả tiền thuê và tiền điện nước."
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        partTitle: "五、短文阅读 (Đọc hiểu đoạn văn - Câu 29 ~ 30)",
+                        type: "reading",
+                        passages: [
+                            {
+                                label: "Đoạn văn đọc hiểu",
+                                contentHtml: `
+                                    <div class="bg-amber-50/60 border border-amber-200/80 rounded-xl p-5 text-slate-800 chinese-text space-y-3">
+                                        <p>　　这张照片里的小山，被叫做「世界上最美的地方」。山上只有少少的几户人家。用手感觉一下，房子的墙面是土做的，抬头看看，上面是草做的。外面只有一条小河流过。没有电，没有电视，也没有网路。每一户人家吃的东西，都是山上、土里长出来的。他们住的房子一间间站在绿色的山里，吃饭时间一到，每一间房子上就会慢慢地出现白色的烟。「什么都没有但又什么都有」，就是这个地方给人的感觉。</p>
+                                        <p>　　再看看住在城市中的我们。住的房子不但要有电梯，空间也要越大越好，还要有各种舒服的设备。有了各种舒服的设备，为什么有的人还是觉得不够？为什么有的人经常改装房子或买有名的家具，想让房子更好看，花了钱却还是不满意？</p>
+                                    </div>
+                                `,
+                                questions: [
+                                    {
+                                        id: 29,
+                                        q: "这篇文章提到小山上的几户人家，主要是想说明什么？",
+                                        options: ["山上有小河，环境比较好", "那里什么都没有，却让人觉得很美", "那几户人家没有电，所以生活很困难", "那几户人家只能吃山上跟土里长出来的东西"],
+                                        ans: 1, // B
+                                        exp: "Đáp án: B. Bài viết mô tả nơi đó không điện, không TV, không mạng ('什么都没有但又什么都有'), nhưng lại được gọi là 'nơi đẹp nhất thế giới' và mang lại cảm giác bình yên, tươi đẹp."
+                                    },
+                                    {
+                                        id: 30,
+                                        q: "关于城市人对居住环境的要求，下面哪一个是对的？",
+                                        options: ["只要有电梯就可以了", "房子大就好了，设备少一点没关系", "既要空间大，又要有各种舒服的设备", "只要能经常改装房子或买有名的家具，就觉得满意"],
+                                        ans: 2, // C
+                                        exp: "Đáp án: C. Đoạn 2 viết: '住的房子不但要有电梯，空间也要越大越好，还要有各种舒服的设备。' (Vừa muốn không gian rộng, vừa muốn có đủ loại thiết bị tiện nghi)."
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // ==========================================
+        // TRẠNG THÁI ỨNG DỤNG (STATE)
+        // ==========================================
+        let currentUnit = "1-1";
+        // Lưu trữ đáp án người dùng: { "1-1": { 6: 1, 7: 3 }, "1-2": {}, "1-3": {} }
+        let userAnswers = {
+            "1-1": {},
+            "1-2": {},
+            "1-3": {}
+        };
+        let submittedState = {
+            "1-1": false,
+            "1-2": false,
+            "1-3": false
+        };
+        let showExplanations = true;
+
+        const optionLetters = ["A", "B", "C", "D"];
+
+        // ==========================================
+        // KHỞI TẠO & ĐIỀU HƯỚNG
+        // ==========================================
+        window.onload = function () {
+            renderUnit(currentUnit);
+        };
+
+        function switchTab(unitId) {
+            currentUnit = unitId;
+            
+            // Cập nhật giao diện nút Tab
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-indigo-700', 'shadow');
+                btn.classList.add('text-white', 'hover:bg-white/10');
+            });
+            const activeBtn = document.getElementById(`tab-${unitId}`);
+            activeBtn.classList.remove('text-white', 'hover:bg-white/10');
+            activeBtn.classList.add('bg-white', 'text-indigo-700', 'shadow');
+
+            renderUnit(unitId);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==========================================
+        // RENDER GIAO DIỆN BÀI TẬP
+        // ==========================================
+        function renderUnit(unitId) {
+            const data = quizData[unitId];
+            const isSubmitted = submittedState[unitId];
+            
+            // Cập nhật tiêu đề phụ
+            document.getElementById('subunit-title').textContent = data.title;
+            document.getElementById('subunit-desc').textContent = data.subtitle;
+
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            data.sections.forEach((sec, secIdx) => {
+                const secEl = document.createElement('section');
+                secEl.className = "bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden";
+
+                // Section Header
+                let html = `
+                    <div class="bg-slate-50 border-b border-slate-200 px-6 py-4">
+                        <h3 class="text-base md:text-lg font-bold text-indigo-900 chinese-text">${sec.partTitle}</h3>
+                    </div>
+                    <div class="p-6 space-y-6">
+                `;
+
+                if (sec.type === "single") {
+                    sec.questions.forEach(q => {
+                        html += renderQuestionCard(q, unitId, isSubmitted);
+                    });
+                } else if (sec.type === "cloze") {
+                    sec.passages.forEach(p => {
+                        html += `
+                            <div class="border border-slate-200 rounded-xl p-5 bg-slate-50/50 space-y-5">
+                                <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">${p.label}</div>
+                                <div class="bg-white p-4 rounded-xl border border-slate-200 text-slate-800 chinese-text text-base leading-loose shadow-sm">
+                                    ${p.text}
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                                    ${p.questions.map(q => renderClozeItem(q, unitId, isSubmitted)).join('')}
+                                </div>
+                            </div>
+                        `;
+                    });
+                } else if (sec.type === "reading") {
+                    sec.passages.forEach(p => {
+                        html += `
+                            <div class="border border-slate-200 rounded-xl p-5 bg-slate-50/40 space-y-5">
+                                <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">${p.label}</div>
+                                <div>${p.contentHtml}</div>
+                                <div class="space-y-4 pt-2">
+                                    ${p.questions.map(q => renderQuestionCard(q, unitId, isSubmitted)).join('')}
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+
+                html += `</div>`;
+                secEl.innerHTML = html;
+                container.appendChild(secEl);
+            });
+
+            updateProgressAndScoreUI();
+        }
+
+        // Render thẻ câu hỏi trắc nghiệm thông thường
+        function renderQuestionCard(q, unitId, isSubmitted) {
+            const selected = userAnswers[unitId][q.id];
+            const isCorrect = selected === q.ans;
+            
+            let cardBorder = "border-slate-200";
+            if (isSubmitted) {
+                cardBorder = isCorrect ? "border-emerald-400 bg-emerald-50/20" : "border-rose-300 bg-rose-50/20";
+            }
+
+            let optionsHtml = q.options.map((opt, idx) => {
+                let btnStyle = "border-slate-200 bg-white text-slate-700";
+                let badgeStyle = "bg-slate-100 text-slate-600";
+                let statusIcon = "";
+
+                if (!isSubmitted) {
+                    if (selected === idx) {
+                        btnStyle = "border-indigo-600 bg-indigo-50/70 text-indigo-900 ring-1 ring-indigo-600";
+                        badgeStyle = "bg-indigo-600 text-white";
+                    }
+                } else {
+                    if (idx === q.ans) {
+                        btnStyle = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+                        badgeStyle = "bg-emerald-600 text-white";
+                        statusIcon = `<span class="ml-auto text-emerald-600 font-bold text-sm">✓ Đúng</span>`;
+                    } else if (selected === idx && idx !== q.ans) {
+                        btnStyle = "border-rose-500 bg-rose-50 text-rose-900";
+                        badgeStyle = "bg-rose-600 text-white";
+                        statusIcon = `<span class="ml-auto text-rose-600 font-bold text-sm">✕ Sai</span>`;
+                    } else {
+                        btnStyle = "border-slate-200 bg-slate-50/50 text-slate-400";
+                    }
+                }
+
+                return `
+                    <button type="button" 
+                        ${isSubmitted ? 'disabled' : `onclick="selectAnswer(${q.id}, ${idx})"`}
+                        class="option-label w-full text-left p-3 rounded-xl border ${btnStyle} flex items-center gap-3 chinese-text">
+                        <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${badgeStyle}">
+                            ${optionLetters[idx]}
+                        </span>
+                        <span class="text-sm md:text-base">${opt}</span>
+                        ${statusIcon}
+                    </button>
+                `;
+            }).join('');
+
+            let expHtml = "";
+            if (isSubmitted && showExplanations) {
+                expHtml = `
+                    <div class="mt-3 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm leading-relaxed">
+                        <span class="font-bold">💡 Giải thích:</span> ${q.exp}
+                    </div>
+                `;
+            }
+
+            return `
+                <div id="q-card-${q.id}" class="p-4 md:p-5 rounded-xl border ${cardBorder} bg-white transition-all">
+                    <div class="flex items-start gap-2.5 mb-3">
+                        <span class="bg-indigo-100 text-indigo-800 font-bold text-xs px-2.5 py-1 rounded-md shrink-0 mt-0.5">
+                            Câu ${q.id}
+                        </span>
+                        <p class="font-medium text-slate-900 chinese-text text-base">${q.q}</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${optionsHtml}
+                    </div>
+                    ${expHtml}
+                </div>
+            `;
+        }
+
+        // Render thẻ câu hỏi điền từ vào chỗ trống (Cloze)
+        function renderClozeItem(q, unitId, isSubmitted) {
+            const selected = userAnswers[unitId][q.id];
+            const isCorrect = selected === q.ans;
+
+            let cardBorder = "border-slate-200 bg-white";
+            if (isSubmitted) {
+                cardBorder = isCorrect ? "border-emerald-400 bg-emerald-50/20" : "border-rose-300 bg-rose-50/20";
+            }
+
+            let optionsHtml = q.options.map((opt, idx) => {
+                let btnStyle = "border-slate-200 bg-white text-slate-700 hover:bg-slate-50";
+                let badgeStyle = "bg-slate-100 text-slate-600";
+
+                if (!isSubmitted) {
+                    if (selected === idx) {
+                        btnStyle = "border-indigo-600 bg-indigo-50 text-indigo-900 font-semibold";
+                        badgeStyle = "bg-indigo-600 text-white";
+                    }
+                } else {
+                    if (idx === q.ans) {
+                        btnStyle = "border-emerald-500 bg-emerald-100/80 text-emerald-900 font-bold";
+                        badgeStyle = "bg-emerald-600 text-white";
+                    } else if (selected === idx && idx !== q.ans) {
+                        btnStyle = "border-rose-500 bg-rose-100/80 text-rose-900 line-through";
+                        badgeStyle = "bg-rose-600 text-white";
+                    } else {
+                        btnStyle = "border-slate-100 bg-slate-50 text-slate-400";
+                    }
+                }
+
+                return `
+                    <button type="button"
+                        ${isSubmitted ? 'disabled' : `onclick="selectAnswer(${q.id}, ${idx})"`}
+                        class="p-2 rounded-lg border ${btnStyle} flex items-center gap-2 text-sm chinese-text transition">
+                        <span class="w-5 h-5 rounded flex items-center justify-center text-[11px] font-bold shrink-0 ${badgeStyle}">
+                            ${optionLetters[idx]}
+                        </span>
+                        <span>${opt}</span>
+                    </button>
+                `;
+            }).join('');
+
+            let expHtml = "";
+            if (isSubmitted && showExplanations) {
+                expHtml = `
+                    <div class="mt-2.5 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed">
+                        ${q.exp}
+                    </div>
+                `;
+            }
+
+            return `
+                <div id="q-card-${q.id}" class="p-3.5 rounded-xl border ${cardBorder}">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-xs text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">Chỗ trống (${q.id})</span>
+                        ${isSubmitted ? (isCorrect ? '<span class="text-xs font-bold text-emerald-600">✓ Đúng</span>' : '<span class="text-xs font-bold text-rose-600">✕ Sai</span>') : ''}
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        ${optionsHtml}
+                    </div>
+                    ${expHtml}
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // XỬ LÝ TƯƠNG TÁC & CHẤM ĐIỂM
+        // ==========================================
+        function selectAnswer(questionId, optionIdx) {
+            if (submittedState[currentUnit]) return;
+            userAnswers[currentUnit][questionId] = optionIdx;
+            renderUnit(currentUnit);
+        }
+
+        function getAllQuestions(unitId) {
+            const list = [];
+            quizData[unitId].sections.forEach(sec => {
+                if (sec.questions) {
+                    list.push(...sec.questions);
+                }
+                if (sec.passages) {
+                    sec.passages.forEach(p => list.push(...p.questions));
+                }
+            });
+            return list;
+        }
+
+        function updateProgressAndScoreUI() {
+            const questions = getAllQuestions(currentUnit);
+            const total = questions.length;
+            const answeredCount = Object.keys(userAnswers[currentUnit]).length;
+            const isSubmitted = submittedState[currentUnit];
+
+            document.getElementById('progress-badge').textContent = `Đã làm: ${answeredCount} / ${total}`;
+
+            const scoreBanner = document.getElementById('score-banner');
+            const btnSubmit = document.getElementById('btn-submit');
+            const btnToggleExp = document.getElementById('btn-toggle-exp');
+
+            if (isSubmitted) {
+                let correct = 0;
+                questions.forEach(q => {
+                    if (userAnswers[currentUnit][q.id] === q.ans) correct++;
+                });
+                const percent = Math.round((correct / total) * 100);
+
+                scoreBanner.classList.remove('hidden', 'bg-emerald-600', 'bg-amber-600', 'bg-rose-600');
+                if (percent >= 80) {
+                    scoreBanner.classList.add('bg-emerald-600');
+                    document.getElementById('score-feedback').textContent = "Xuất sắc! Bạn đã nắm rất vững từ vựng và đọc hiểu phần này.";
+                } else if (percent >= 50) {
+                    scoreBanner.classList.add('bg-amber-600');
+                    document.getElementById('score-feedback').textContent = "Khá tốt! Hãy xem phần giải thích bên dưới để rút kinh nghiệm các câu sai nhé.";
+                } else {
+                    scoreBanner.classList.add('bg-rose-600');
+                    document.getElementById('score-feedback').textContent = "Cần cố gắng thêm! Bạn hãy đọc kỹ giải thích từ vựng bên dưới và làm lại nhé.";
+                }
+
+                document.getElementById('score-text').textContent = `${correct} / ${total} câu đúng (${percent}%)`;
+                btnSubmit.classList.add('hidden');
+                btnToggleExp.classList.remove('hidden');
+            } else {
+                scoreBanner.classList.add('hidden');
+                btnSubmit.classList.remove('hidden');
+                btnToggleExp.classList.add('hidden');
+            }
+        }
+
+        function submitQuiz() {
+            const questions = getAllQuestions(currentUnit);
+            const total = questions.length;
+            const answeredCount = Object.keys(userAnswers[currentUnit]).length;
+
+            if (answeredCount < total) {
+                showModal(
+                    "Chưa hoàn thành bài làm",
+                    `Bạn mới làm <strong>${answeredCount}/${total}</strong> câu. Bạn có chắc chắn muốn nộp bài ngay bây giờ không?`,
+                    [
+                        { text: "Làm tiếp", style: "border border-slate-300 text-slate-700 hover:bg-slate-100", action: closeModal },
+                        { text: "Vẫn nộp bài", style: "bg-indigo-600 text-white hover:bg-indigo-700", action: () => { closeModal(); finalizeSubmission(); } }
+                    ]
+                );
+            } else {
+                finalizeSubmission();
+            }
+        }
+
+        function finalizeSubmission() {
+            submittedState[currentUnit] = true;
+            showExplanations = true;
+            renderUnit(currentUnit);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetCurrentUnit() {
+            showModal(
+                "Làm lại bài tập",
+                "Toàn bộ đáp án bạn đã chọn ở phần này sẽ bị xóa. Bạn muốn tiếp tục chứ?",
+                [
+                    { text: "Hủy", style: "border border-slate-300 text-slate-700 hover:bg-slate-100", action: closeModal },
+                    { text: "Đồng ý", style: "bg-rose-600 text-white hover:bg-rose-700", action: () => {
+                        userAnswers[currentUnit] = {};
+                        submittedState[currentUnit] = false;
+                        closeModal();
+                        renderUnit(currentUnit);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                ]
+            );
+        }
+
+        function toggleAllExplanations() {
+            showExplanations = !showExplanations;
+            renderUnit(currentUnit);
+        }
+
+        // ==========================================
+        // MODAL HELPER
+        // ==========================================
+        function showModal(title, message, buttons) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').innerHTML = message;
+            const actionsEl = document.getElementById('modal-actions');
+            actionsEl.innerHTML = '';
+
+            buttons.forEach(btn => {
+                const b = document.createElement('button');
+                b.textContent = btn.text;
+                b.className = `px-4 py-2 rounded-xl text-sm font-semibold transition ${btn.style}`;
+                b.onclick = btn.action;
+                actionsEl.appendChild(b);
+            });
+
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
